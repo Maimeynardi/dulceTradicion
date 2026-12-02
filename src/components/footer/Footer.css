@@ -1,0 +1,105 @@
+/* FOOTER */
+
+.footer {
+  background-color: #292724;
+  color: #f4efe4;
+  padding: 70px 6% 25px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+}
+
+/* MARCA */
+
+.footer-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: #cfc4b3;
+}
+
+/* TÍTULOS */
+
+.footer-links h3,
+.footer-locations h3 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+/* ENLACES */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-links a {
+  color: #cfc4b3;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* SUCURSALES */
+
+.footer-locations p {
+  font-size: 14px;
+  color: #cfc4b3;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+/* PARTE INFERIOR */
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding-top: 25px;
+
+  border-top: 1px solid #55534e;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  color: #cfc4b3;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 6% 25px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+}

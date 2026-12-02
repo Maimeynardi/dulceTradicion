@@ -1,0 +1,256 @@
+
+/* =========================
+   NAVBAR GENERAL
+========================= */
+
+.navbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 16px 6%;
+  background-color: #f4efe4;
+  border-bottom: 1px solid #cfc4b3;
+  box-sizing: border-box;
+}
+
+/* =========================
+   IDENTIDAD DEL NEGOCIO
+========================= */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #292724;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo-img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+  mix-blend-mode: multiply;
+}
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar-brand strong {
+  font-size: 17px;
+  letter-spacing: 4px;
+}
+
+.navbar-brand small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #746c60;
+}
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+
+.navbar-navigation {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 30px;
+  margin-left: 20px;
+}
+
+.navbar-navigation > a {
+  color: #292724;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.navbar-navigation > a:hover {
+  color: #737b65;
+}
+
+/* =========================
+   BOTÓN Y MENÚ DE PEDIDOS
+========================= */
+
+.navbar-order-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.navbar-order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 20px;
+  border: 1px solid #292724;
+  background: transparent;
+  color: #292724;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar-order:hover {
+  background-color: #292724;
+  color: #f4efe4;
+}
+
+/* Menú desplegable */
+
+.navbar-order-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 30;
+  width: 290px;
+  padding: 22px;
+  background-color: #f4efe4;
+  border: 1px solid #cfc4b3;
+  box-shadow: 0 10px 25px rgba(41, 39, 36, 0.12);
+  box-sizing: border-box;
+}
+
+.navbar-order-menu p {
+  margin: 0 0 15px;
+  color: #746c60;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.navbar-order-menu a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #cfc4b3;
+  color: #292724;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.navbar-order-menu a:hover {
+  color: #737b65;
+}
+
+/* =========================
+   BOTÓN HAMBURGUESA
+========================= */
+
+.navbar-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #292724;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 6%;
+  }
+
+  .navbar-logo-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .navbar-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navbar-navigation {
+    display: none;
+    flex: none;
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    margin-left: 0;
+    padding: 12px 0;
+    border-top: 1px solid #cfc4b3;
+  }
+
+  .navbar-navigation.active {
+    display: flex;
+  }
+
+  .navbar-navigation > a {
+    padding: 14px 0;
+  }
+
+  /* Pedidos dentro del menú hamburguesa */
+
+  .navbar-order-wrapper {
+    width: 100%;
+    margin: 15px 0 0;
+  }
+
+  .navbar-order {
+    width: 100%;
+  }
+
+  /* Desplegable en celular */
+
+  .navbar-order-menu {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+/* =========================
+  CELULARES PEQUEÑOS
+========================= */
+
+@media (max-width: 420px) {
+
+  .navbar-brand strong {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .navbar-brand small {
+    font-size: 7px;
+  }
+
+  .navbar-logo-img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.navbar-toggle svg,
+.navbar-order svg,
+.navbar-order-menu a svg {
+    flex-shrink: 0;
+    display: block;
+}
+
+.navbar-order,
+.navbar-order-menu a {
+    align-items: center;
+}

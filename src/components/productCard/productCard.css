@@ -1,0 +1,95 @@
+
+.product-card {
+  background-color: #eee9df;
+  border: 1px solid #cfc4b3;
+  text-align: left;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-info {
+  padding: 22px;
+}
+
+.product-card-category {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #737b65;
+  margin-bottom: 12px;
+}
+
+.product-card-info h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.product-card-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #746c60;
+  margin-bottom: 20px;
+}
+
+.product-card-info a {
+  color: #292724;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid #292724;
+  padding-bottom: 5px;
+}
+
+/* TARJETA CLICKEABLE */
+
+.product-card-clickable {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card-clickable:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(41, 39, 36, 0.10);
+}
+
+.product-card-clickable:focus-visible {
+  outline: 2px solid #737b65;
+  outline-offset: 4px;
+}
+
+.product-card-link {
+  display: inline-block;
+  color: #292724;
+  font-size: 13px;
+  border-bottom: 1px solid #292724;
+  padding-bottom: 5px;
+}
+
+.product-card-clickable:hover .product-card-link {
+  color: #737b65;
+  border-color: #737b65;
+}
+

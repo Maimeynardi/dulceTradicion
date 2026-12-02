@@ -1,0 +1,104 @@
+
+.infoBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px 35px;
+
+  background-color: #6B7562;
+  color: #FFFFFF;
+}
+
+/* Encabezado */
+
+.infoBar-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.infoBar-heading span {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #e2e5dc;
+}
+
+.infoBar-heading h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+/* Horarios */
+
+.infoBar-schedule {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.infoBar-day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoBar-day span {
+  font-size: 14px;
+  color: #e2e5dc;
+}
+
+.infoBar-day strong {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.infoBar-divider {
+  width: 1px;
+  height: 42px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .infoBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 30px;
+  }
+
+  .infoBar-schedule {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .infoBar {
+    padding: 25px 20px;
+  }
+
+  .infoBar-heading h3 {
+    font-size: 19px;
+  }
+
+  .infoBar-schedule {
+    gap: 15px;
+  }
+
+  .infoBar-day strong {
+    font-size: 12px;
+  }
+
+  .infoBar-day span {
+    font-size: 11px;
+  }
+}

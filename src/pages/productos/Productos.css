@@ -1,0 +1,250 @@
+
+/* PÁGINA DE PRODUCTOS */
+
+.productos {
+  background-color: #f4efe4;
+  min-height: 75vh;
+  padding: 80px 6%;
+}
+
+/* ENCABEZADO */
+
+.productos-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.productos-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #737b65;
+  margin-bottom: 15px;
+}
+
+.productos-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  color: #292724;
+  margin-bottom: 15px;
+}
+
+.productos-header p {
+  color: #746c60;
+}
+
+/* PESTAÑAS */
+
+.productos-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+
+.productos-tabs button {
+  background: transparent;
+  border: 1px solid #cfc4b3;
+  padding: 14px 28px;
+  color: #292724;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.productos-tabs button:hover {
+  border-color: #737b65;
+}
+
+.productos-tabs button.active {
+  background-color: #737b65;
+  color: #ffffff;
+  border-color: #737b65;
+}
+
+/* CONTENIDO */
+
+.productos-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.productos-content h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: #292724;
+  margin-bottom: 30px;
+}
+
+/* CUADRÍCULA DE PRODUCTOS */
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+/* MENSAJE SIN PRODUCTOS */
+
+.productos-vacio {
+  text-align: center;
+  padding: 60px 20px;
+  color: #746c60;
+  font-size: 15px;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .productos {
+    padding: 55px 6%;
+  }
+
+  .productos-header {
+    margin-bottom: 35px;
+  }
+
+  .productos-tabs {
+    gap: 8px;
+    margin-bottom: 35px;
+  }
+
+  .productos-tabs button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .productos-content h2 {
+    font-size: 26px;
+  }
+
+  .productos-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* SUBCATEGORÍAS */
+
+.productos-subcategorias {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px auto;
+}
+
+.productos-subcategorias button {
+    padding: 10px 22px;
+    border: 1px solid #d2c9b9;
+    border-radius: 25px;
+    background: transparent;
+    color: #282622;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.productos-subcategorias button.active {
+    background: #747d65;
+    border-color: #747d65;
+    color: white;
+}
+
+.productos-subcategorias button:hover:not(.active) {
+    background: #e6e0d4;
+}
+
+/* BUSCADOR */
+
+.productos-buscador {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto 45px;
+}
+
+.productos-buscador input {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 18px;
+    border: 1px solid #d2c9b9;
+    background: transparent;
+    color: #282622;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.productos-buscador input:focus {
+    outline: 1px solid #747d65;
+    border-color: #747d65;
+}
+
+/* RESULTADOS */
+
+.productos-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.productos-resultados h2 {
+    margin: 0;
+}
+
+.productos-resultados span {
+    font-size: 13px;
+    color: #777468;
+}
+
+/* PAGINACIÓN */
+
+.productos-paginacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 45px;
+}
+
+.productos-paginacion button {
+    min-width: 42px;
+    height: 42px;
+    border: 1px solid #d2c9b9;
+    background: transparent;
+    color: #282622;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.productos-paginacion button.active {
+    background: #747d65;
+    border-color: #747d65;
+    color: white;
+}
+
+.productos-paginacion button:hover:not(:disabled):not(.active) {
+    background: #e6e0d4;
+}
+
+.productos-paginacion button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+#catalogo {
+    scroll-margin-top: 35px;
+}
