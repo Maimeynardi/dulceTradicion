@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 /* =========================
    NAVBAR GENERAL
 ========================= */
@@ -23,20 +23,22 @@
    IDENTIDAD DEL NEGOCIO
 ========================= */
 
+/* =========================
+   IDENTIDAD DEL NEGOCIO
+========================= */
+
 .navbar-logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-
+    gap: 14px;
     color: #292724;
     text-decoration: none;
     flex-shrink: 0;
 }
 
 .navbar-logo-img {
-    width: 65px;
-    height: 65px;
-
+    width: 64px;
+    height: 64px;
     object-fit: contain;
     flex-shrink: 0;
     mix-blend-mode: multiply;
@@ -45,24 +47,29 @@
 .navbar-brand {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 5px;
 }
 
 .navbar-brand strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 29px;
-    font-weight: 400;
-    letter-spacing: -0.8px;
-    line-height: 1.05;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.1;
     white-space: nowrap;
+    text-transform: uppercase;
+    color: #292724;
 }
 
 .navbar-brand small {
-    font-family: Arial, sans-serif;
+    font-family: "Inter", Arial, sans-serif;
     font-size: 9px;
     font-weight: 400;
-    letter-spacing: 2px;
-    color: #737b65;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #746c60;
 }
 
 /* =========================
@@ -357,5 +364,42 @@
     .navbar-logo-img {
         width: 42px;
         height: 42px;
+    }
+}
+
+/* TIPOGRAFÍA RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .navbar-brand strong {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .navbar-brand small {
+        font-size: 8px;
+        letter-spacing: 0.9px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand strong {
+        font-size: 17px;
+        letter-spacing: 0.8px;
+    }
+
+    .navbar-brand small {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar-brand strong {
+        font-size: 15px;
+        letter-spacing: 0.6px;
+    }
+
+    .navbar-brand small {
+        font-size: 7px;
     }
 }

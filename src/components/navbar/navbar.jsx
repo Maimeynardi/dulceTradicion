@@ -94,7 +94,7 @@ function Navbar() {
                 />
 
                 <span className="navbar-brand">
-                    <strong>Dulce Tradición</strong>
+                    <strong>DULCE TRADICIÓN</strong>
                     <small>PANADERÍA ARTESANAL</small>
                 </span>
             </Link>
