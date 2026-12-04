@@ -1,7 +1,7 @@
 
 import Navbar from "./components/navbar/navbar";
 import Home from "./pages/home/home";
-import Footer from "./components/footer/footer";
+import Footer from "./components/footer/Footer";
 import Productos from "./pages/productos/Productos";
 import { Routes, Route } from "react-router-dom";
 import DetalleProducto from "./pages/detalleProducto/DetalleProducto";
