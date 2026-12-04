@@ -336,3 +336,152 @@
     gap: 20px;
   }
 }
+
+/* CARRUSEL MULTIMEDIA */
+
+.home .hero-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    background-color: #f4efe4;
+    overflow: hidden;
+    border: 1px solid #cfc4b3;
+    box-sizing: border-box;
+}
+
+.hero-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* FLECHAS */
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(244, 239, 228, 0.95);
+    color: #292724;
+    border: 1px solid #cfc4b3;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.hero-prev {
+    left: 12px;
+}
+
+.hero-next {
+    right: 12px;
+}
+
+.hero-arrow:hover {
+    background: #ffffff;
+}
+
+/* CONTROLES INFERIORES */
+
+.hero-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f4efe4;
+}
+
+.hero-dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #737b65;
+    border-radius: 50%;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.hero-dot.active {
+    background: #737b65;
+}
+
+.hero-pause {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #737b65;
+    cursor: pointer;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .home .hero-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hero-prev {
+        left: 8px;
+    }
+
+    .hero-next {
+        right: 8px;
+    }
+}
+/* ALINEACIÓN DE ICONOS */
+
+.home .featured-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home .button-primary svg,
+.home .featured-button svg {
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: none;
+    }
+}
+
+.hero-image {
+    overflow: hidden;
+    box-sizing: border-box;
+    isolation: isolate;
+}
+
+.hero-local-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image .image-tag {
+    z-index: 2;
+}
+
+.home .featured-grid .product-card-image {
+    aspect-ratio: 4 / 3;
+}

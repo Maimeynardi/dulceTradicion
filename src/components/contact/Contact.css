@@ -159,3 +159,7 @@
 .contact-instagram {
     align-items: center;
 }
+
+#contacto {
+    scroll-margin-top: 80px;
+}

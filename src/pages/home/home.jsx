@@ -6,32 +6,151 @@ import ProductCard from "../../components/productCard/productCard";
 import Locations from "../../components/locations/Locations";
 import Contact from "../../components/contact/Contact";
 import { obtenerProductos } from "../../data/productosService";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import {
+    ArrowRight,
+    ChevronLeft,
+    ChevronRight,
+    Pause,
+    Play
+} from "lucide-react";
+
+const imagenesLocales = [
+    {
+        tipo: "imagen",
+        src: "/images/vidriera.webp",
+        alt: "Vidriera de Dulce Tradición"
+    },
+    {
+        tipo: "imagen",
+        src: "/images/local_2.webp",
+        alt: "Interior de Dulce Tradición"
+    },
+    {
+        tipo: "video",
+        src: "/videos/pastafrola_mixta.MP4",
+        alt: "Video de pastafrola mixta"
+    },
+    {
+        tipo: "video",
+        src: "/videos/tarta_copitos.mov",
+        alt: "Video de tarta de copitos"
+    },
+    {
+        tipo: "imagen",
+        src: "/images/pan_dulce.webp",
+        alt: "Pan dulce de Dulce Tradición"
+    }
+];
 
 function Home() {
+    const { hash, key } = useLocation();
+
     const [productosDestacados, setProductosDestacados] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
+    const [imagenActiva, setImagenActiva] = useState(0);
+    const [pausado, setPausado] = useState(false);
+
+    function siguienteImagen() {
+        setImagenActiva(
+            anterior => (anterior + 1) % imagenesLocales.length
+        );
+    }
+
+    function anteriorImagen() {
+        setImagenActiva(
+            anterior =>
+                (anterior - 1 + imagenesLocales.length)
+                % imagenesLocales.length
+        );
+    }
+
+    // Carrusel automático de fotografías
+    useEffect(() => {
+        if (
+            pausado ||
+            imagenesLocales[imagenActiva].tipo === "video"
+        ) return;
+
+        const temporizador = setTimeout(() => {
+            setImagenActiva(
+                anterior => (anterior + 1) % imagenesLocales.length
+            );
+        }, 5000);
+
+        return () => clearTimeout(temporizador);
+    }, [imagenActiva, pausado]);
 
     // Obtener productos destacados desde Supabase
     useEffect(() => {
+        let vigente = true;
+
         async function cargarDestacados() {
             try {
                 const data = await obtenerProductos();
 
-                setProductosDestacados(
-                    data.filter((producto) => producto.destacado)
-                );
+                if (vigente) {
+                    setProductosDestacados(
+                        data.filter(producto => producto.destacado)
+                    );
+                }
+
             } catch (error) {
                 console.error(error);
-                setError("No se pudieron cargar los productos.");
+
+                if (vigente) {
+                    setError("No se pudieron cargar los productos.");
+                }
+
             } finally {
-                setCargando(false);
+                if (vigente) {
+                    setCargando(false);
+                }
             }
         }
 
         cargarDestacados();
+
+        return () => {
+            vigente = false;
+        };
     }, []);
+
+    // Desplazamiento hacia contacto o sucursales
+    // después de cargar los productos destacados
+
+    useEffect(() => {
+        if (cargando || !hash) return;
+
+        const id = decodeURIComponent(hash.slice(1));
+
+        let segundoFrame;
+
+        const primerFrame = requestAnimationFrame(() => {
+            segundoFrame = requestAnimationFrame(() => {
+
+                const elemento = document.getElementById(id);
+
+                if (elemento) {
+                    elemento.scrollIntoView({
+                        behavior: "instant",
+                        block: "start"
+                    });
+                }
+
+            });
+        });
+
+        return () => {
+            cancelAnimationFrame(primerFrame);
+
+            if (segundoFrame !== undefined) {
+                cancelAnimationFrame(segundoFrame);
+            }
+        };
+
+    }, [hash, key, cargando]);
 
     return (
         <main className="home">
@@ -57,7 +176,12 @@ function Home() {
 
                     <div className="hero-actions">
                         <Link to="/productos" className="button-primary">
-                            Ver productos <span aria-hidden="true">→</span>
+                            Ver productos
+                            <ArrowRight
+                                size={18}
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                            />
                         </Link>
 
                         <Link to="/#sucursales" className="button-link">
@@ -66,19 +190,89 @@ function Home() {
                     </div>
                 </div>
 
+                {/* CARRUSEL MULTIMEDIA */}
                 <div className="hero-visual">
                     <div className="hero-image">
-                        <span className="image-label">
-                            Imagen principal
-                        </span>
 
-                        <span className="image-placeholder">
-                            Foto de panadería
-                        </span>
+                        {imagenesLocales[imagenActiva].tipo === "video" ? (
+                            <video
+                                key={imagenesLocales[imagenActiva].src}
+                                src={imagenesLocales[imagenActiva].src}
+                                className="hero-media"
+                                aria-label={imagenesLocales[imagenActiva].alt}
+                                autoPlay
+                                muted
+                                playsInline
+                                preload="auto"
+                                controls
+                                onEnded={siguienteImagen}
+                                onError={(e) => {
+                                    console.error(
+                                        "Error al cargar el video:",
+                                        e.currentTarget.error
+                                    );
+                                }}
+                            />
+                        ) : (
+                            <img
+                                key={imagenesLocales[imagenActiva].src}
+                                src={imagenesLocales[imagenActiva].src}
+                                alt={imagenesLocales[imagenActiva].alt}
+                                className="hero-media"
+                            />
+                        )}
 
-                        <span className="image-tag">
-                            Hecho a mano
-                        </span>
+                        {/* FLECHA ANTERIOR */}
+                        <button
+                            type="button"
+                            className="hero-arrow hero-prev"
+                            onClick={anteriorImagen}
+                            aria-label="Anterior"
+                        >
+                            <ChevronLeft size={22} />
+                        </button>
+
+                        {/* FLECHA SIGUIENTE */}
+                        <button
+                            type="button"
+                            className="hero-arrow hero-next"
+                            onClick={siguienteImagen}
+                            aria-label="Siguiente"
+                        >
+                            <ChevronRight size={22} />
+                        </button>
+
+                    </div>
+
+                    {/* CONTROLES DEL CARRUSEL */}
+                    <div className="hero-controls">
+                        {imagenesLocales.map((imagen, index) => (
+                            <button
+                                key={imagen.src}
+                                type="button"
+                                className={`hero-dot ${
+                                    imagenActiva === index ? "active" : ""
+                                }`}
+                                onClick={() => setImagenActiva(index)}
+                                aria-label={`Ver contenido ${index + 1}`}
+                                aria-pressed={imagenActiva === index}
+                            />
+                        ))}
+
+                        {imagenesLocales[imagenActiva].tipo !== "video" && (
+                            <button
+                                type="button"
+                                className="hero-pause"
+                                onClick={() => setPausado(!pausado)}
+                                aria-label={pausado ? "Reanudar" : "Pausar"}
+                            >
+                                {pausado ? (
+                                    <Play size={14} />
+                                ) : (
+                                    <Pause size={14} />
+                                )}
+                            </button>
+                        )}
                     </div>
 
                     <InfoBar />
@@ -117,7 +311,12 @@ function Home() {
                 )}
 
                 <Link to="/productos" className="featured-button">
-                    Ver todos los productos →
+                    Ver todos los productos
+                    <ArrowRight
+                        size={16}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                    />
                 </Link>
             </section>
 

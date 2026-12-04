@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import "./navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { sucursales } from "../../data/sucursales";
 import {
     ArrowUpRight,
@@ -16,15 +16,32 @@ function Navbar() {
     const [menuAbierto, setMenuAbierto] = useState(false);
     const [pedidosAbierto, setPedidosAbierto] = useState(false);
 
+    const location = useLocation();
     const pedidosRef = useRef(null);
+    const navbarRef = useRef(null);
 
     const cerrarMenu = () => {
         setMenuAbierto(false);
         setPedidosAbierto(false);
     };
 
+    // Cerrar menú al cambiar de página
+    useEffect(() => {
+        cerrarMenu();
+    }, [location.pathname, location.hash]);
+
+    // Detectar clics fuera del menú y tecla Escape
     useEffect(() => {
         const cerrarAlHacerClickAfuera = (event) => {
+
+            if (
+                navbarRef.current &&
+                !navbarRef.current.contains(event.target)
+            ) {
+                cerrarMenu();
+                return;
+            }
+
             if (
                 pedidosRef.current &&
                 !pedidosRef.current.contains(event.target)
@@ -40,7 +57,7 @@ function Navbar() {
         };
 
         document.addEventListener(
-            "mousedown",
+            "pointerdown",
             cerrarAlHacerClickAfuera
         );
 
@@ -51,7 +68,7 @@ function Navbar() {
 
         return () => {
             document.removeEventListener(
-                "mousedown",
+                "pointerdown",
                 cerrarAlHacerClickAfuera
             );
 
@@ -63,7 +80,7 @@ function Navbar() {
     }, []);
 
     return (
-        <header className="navbar">
+        <header className="navbar" ref={navbarRef}>
 
             <Link
                 to="/"
@@ -77,7 +94,7 @@ function Navbar() {
                 />
 
                 <span className="navbar-brand">
-                    <strong>DULCE TRADICIÓN</strong>
+                    <strong>Dulce Tradición</strong>
                     <small>PANADERÍA ARTESANAL</small>
                 </span>
             </Link>
@@ -98,13 +115,13 @@ function Navbar() {
             >
                 {menuAbierto ? (
                     <X
-                        size={28}
+                        size={26}
                         strokeWidth={1.5}
                         aria-hidden="true"
                     />
                 ) : (
                     <Menu
-                        size={28}
+                        size={26}
                         strokeWidth={1.5}
                         aria-hidden="true"
                     />

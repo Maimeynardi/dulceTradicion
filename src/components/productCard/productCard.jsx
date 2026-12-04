@@ -1,8 +1,15 @@
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./productCard.css";
 
 const ProductCard = ({ producto }) => {
+    const location = useLocation();
+
+    const volverA =
+        location.pathname === "/productos"
+            ? location.pathname + location.search
+            : location.state?.volverA || "/productos";
+
     const contenido = (
         <>
             <div className="product-card-image">
@@ -43,6 +50,7 @@ const ProductCard = ({ producto }) => {
         return (
             <Link
                 to={`/productos/${producto.id}`}
+                state={{ volverA }}
                 className="product-card product-card-clickable"
             >
                 {contenido}
