@@ -4,7 +4,7 @@ import { sucursales } from "../../data/sucursales";
 import { ArrowUpRight } from "lucide-react";
 
 function Contact() {
-    const instagramUrl = "https://www.instagram.com/TU_USUARIO/";
+    const instagramUrl = "https://www.instagram.com/dulce.tradicion.28/";
 
     return (
         <section className="contact" id="contacto">
